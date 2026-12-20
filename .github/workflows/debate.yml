@@ -1,0 +1,56 @@
+name: Steelman Debate
+
+on:
+  workflow_dispatch:
+    inputs:
+      resolution:
+        description: "The claim or resolution to debate"
+        required: true
+        type: string
+      pro_persona:
+        description: "PRO persona"
+        required: false
+        default: professor
+        type: choice
+        options: [professor, average conservative, average progressive, trial lawyer, policy wonk]
+      con_persona:
+        description: "CON persona"
+        required: false
+        default: professor
+        type: choice
+        options: [professor, average conservative, average progressive, trial lawyer, policy wonk]
+      mode:
+        description: "Output format"
+        required: false
+        default: dialogue
+        type: choice
+        options: [dialogue, conversation]
+
+jobs:
+  debate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Run debate
+        env:
+          RESOLUTION: ${{ inputs.resolution }}
+          PRO_PERSONA: ${{ inputs.pro_persona }}
+          CON_PERSONA: ${{ inputs.con_persona }}
+          MODE: ${{ inputs.mode }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_MODEL: ${{ secrets.ANTHROPIC_MODEL }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          REPORT_TO_EMAIL: ${{ secrets.REPORT_TO_EMAIL }}
+        run: python run_debate.py
+      - name: Commit outputs
+        run: |
+          git config user.name "steelman-bot"
+          git config user.email "actions@github.com"
+          git add transcripts renders || true
+          git commit -m "debate: ${{ inputs.resolution }}" || echo "nothing to commit"
+          git push || echo "nothing to push"

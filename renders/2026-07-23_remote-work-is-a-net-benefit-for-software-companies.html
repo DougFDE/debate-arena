@@ -1,0 +1,672 @@
+<title>Steelman — Remote work is a net benefit for software companies</title>
+<style>
+  :root {
+    --paper: #F5F6F3;
+    --surface: #FFFFFF;
+    --ink: #1B1E24;
+    --muted: #565C64;
+    --faint: #868C94;
+    --rule: #DEE1DB;
+    --rule-strong: #C9CDC6;
+    --steel: #35566A;
+    --steel-deep: #23404F;
+    --pro: #0E7C6B;
+    --pro-soft: rgba(14,124,107,0.09);
+    --con: #B0552B;
+    --con-soft: rgba(176,85,43,0.10);
+    --good: #2F7D4F;
+    --warn: #A9741A;
+    --bad: #B23A38;
+    --good-soft: rgba(47,125,79,0.12);
+    --warn-soft: rgba(169,116,26,0.14);
+    --bad-soft: rgba(178,58,56,0.12);
+
+    --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --font-body: Georgia, "Times New Roman", Times, serif;
+    --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "Cascadia Code", "SF Mono", Consolas, "Liberation Mono", monospace;
+
+    --measure: 66ch;
+    --gap: clamp(1.5rem, 4vw, 3rem);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #131519;
+      --surface: #1A1D22;
+      --ink: #E8EAE5;
+      --muted: #A2A8AF;
+      --faint: #6B7178;
+      --rule: #2A2E35;
+      --rule-strong: #3A3F47;
+      --steel: #6D95AD;
+      --steel-deep: #4E7085;
+      --pro: #37B49D;
+      --pro-soft: rgba(55,180,157,0.12);
+      --con: #DB8A5D;
+      --con-soft: rgba(219,138,93,0.14);
+      --good: #63B889;
+      --warn: #D6A94E;
+      --bad: #E2756F;
+      --good-soft: rgba(99,184,137,0.15);
+      --warn-soft: rgba(214,169,78,0.15);
+      --bad-soft: rgba(226,117,111,0.15);
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #131519; --surface: #1A1D22; --ink: #E8EAE5; --muted: #A2A8AF;
+    --faint: #6B7178; --rule: #2A2E35; --rule-strong: #3A3F47; --steel: #6D95AD;
+    --steel-deep: #4E7085; --pro: #37B49D; --pro-soft: rgba(55,180,157,0.12);
+    --con: #DB8A5D; --con-soft: rgba(219,138,93,0.14); --good: #63B889; --warn: #D6A94E;
+    --bad: #E2756F; --good-soft: rgba(99,184,137,0.15); --warn-soft: rgba(214,169,78,0.15);
+    --bad-soft: rgba(226,117,111,0.15);
+  }
+  :root[data-theme="light"] {
+    --paper: #F5F6F3; --surface: #FFFFFF; --ink: #1B1E24; --muted: #565C64;
+    --faint: #868C94; --rule: #DEE1DB; --rule-strong: #C9CDC6; --steel: #35566A;
+    --steel-deep: #23404F; --pro: #0E7C6B; --pro-soft: rgba(14,124,107,0.09);
+    --con: #B0552B; --con-soft: rgba(176,85,43,0.10); --good: #2F7D4F; --warn: #A9741A;
+    --bad: #B23A38; --good-soft: rgba(47,125,79,0.12); --warn-soft: rgba(169,116,26,0.14);
+    --bad-soft: rgba(178,58,56,0.12);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 1.06rem;
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  .wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.4rem 6rem; }
+  @media (min-width: 40rem) { .wrap { padding: 0 2rem 6rem; } }
+
+  /* ---- apparatus (sans) ---- */
+  .eyebrow, .phase-tag, .side-label, .pill, .flag, .score-head, .meta, .judge-axis, .srcnum, .register h2, .verdict-chip {
+    font-family: var(--font-sans);
+  }
+  .eyebrow {
+    text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.7rem;
+    font-weight: 600; color: var(--faint);
+  }
+
+  /* ---- masthead ---- */
+  .masthead { padding: 3.2rem 0 1.6rem; border-bottom: 2px solid var(--ink); }
+  .wordmark {
+    font-family: var(--font-sans); font-weight: 700; letter-spacing: 0.34em;
+    text-transform: uppercase; font-size: 0.82rem; color: var(--steel);
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .wordmark::after {
+    content: ""; flex: 1; height: 1px; background: var(--rule-strong);
+  }
+  .masthead-sub {
+    font-family: var(--font-sans); font-size: 0.78rem; color: var(--faint);
+    margin-top: 0.5rem; letter-spacing: 0.02em;
+  }
+
+  /* ---- resolution ---- */
+  .resolution { padding: 2.4rem 0 0; }
+  .resolution .eyebrow { display: block; margin-bottom: 0.7rem; }
+  .resolution h1 {
+    font-family: var(--font-serif); font-weight: 600;
+    font-size: clamp(1.85rem, 5.5vw, 2.9rem); line-height: 1.12;
+    letter-spacing: -0.01em; margin: 0; text-wrap: balance; color: var(--ink);
+  }
+  .resolution h1 .quote { color: var(--faint); font-weight: 400; }
+
+  .matchup {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch;
+    gap: 0.75rem; margin: 1.8rem 0 0;
+  }
+  @media (max-width: 33rem) { .matchup { grid-template-columns: 1fr; } .matchup .vs { display: none; } }
+  .corner {
+    border: 1px solid var(--rule-strong); border-radius: 3px;
+    padding: 0.85rem 1rem; background: var(--surface);
+    border-top: 3px solid var(--side);
+  }
+  .corner.pro { --side: var(--pro); }
+  .corner.con { --side: var(--con); }
+  .corner .side-label {
+    text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.72rem;
+    font-weight: 700; color: var(--side);
+  }
+  .corner .stance { font-family: var(--font-body); font-size: 0.95rem; color: var(--muted); margin-top: 0.15rem; }
+  .vs {
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-serif); font-style: italic; color: var(--faint);
+    font-size: 1.1rem; padding: 0 0.3rem;
+  }
+
+  .verdict-banner {
+    margin-top: 1.5rem; padding: 1.1rem 1.3rem; border-radius: 3px;
+    background: var(--con-soft); border: 1px solid var(--con);
+    display: flex; align-items: baseline; gap: 0.9rem; flex-wrap: wrap;
+  }
+  .verdict-chip {
+    font-weight: 700; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--surface); background: var(--con); padding: 0.28rem 0.6rem; border-radius: 2px;
+  }
+  :root[data-theme="dark"] .verdict-chip, [data-theme="dark"] .verdict-chip { color: #131519; }
+  @media (prefers-color-scheme: dark) { .verdict-chip { color: #131519; } }
+  .verdict-banner .vtext { font-family: var(--font-body); color: var(--ink); font-size: 1rem; }
+  .verdict-banner .vtext strong { color: var(--con); }
+
+  /* ---- summary card ---- */
+  .register {
+    margin-top: 2rem; background: var(--surface);
+    border: 1px solid var(--rule); border-radius: 4px; padding: 1.4rem 1.5rem;
+  }
+  .register h2 {
+    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em;
+    color: var(--steel); font-weight: 700; margin: 0 0 0.9rem;
+  }
+  .register ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.7rem; }
+  .register li { padding-left: 1.1rem; position: relative; font-size: 0.98rem; }
+  .register li::before {
+    content: ""; position: absolute; left: 0; top: 0.6rem;
+    width: 0.4rem; height: 0.4rem; background: var(--steel); border-radius: 50%;
+  }
+
+  /* ---- phase dividers ---- */
+  .phase { margin: 3.4rem 0 0; display: flex; align-items: center; gap: 0.9rem; }
+  .phase::before, .phase::after { content: ""; height: 1px; background: var(--rule-strong); flex: 1; }
+  .phase-tag {
+    text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.74rem;
+    font-weight: 700; color: var(--steel); white-space: nowrap;
+  }
+  .phase-tag .num { color: var(--faint); font-weight: 600; }
+
+  /* ---- speech blocks ---- */
+  .turn {
+    margin-top: 1.7rem; padding: 0.2rem 0 0.2rem 1.3rem;
+    border-left: 3px solid var(--side);
+  }
+  .turn.pro { --side: var(--pro); }
+  .turn.con { --side: var(--con); }
+  .turn > .side-label {
+    text-transform: uppercase; letter-spacing: 0.13em; font-size: 0.72rem;
+    font-weight: 700; color: var(--side); display: flex; align-items: baseline; gap: 0.5rem;
+  }
+  .turn > .side-label .role { color: var(--faint); font-weight: 600; letter-spacing: 0.04em; }
+  .turn h3 {
+    font-family: var(--font-serif); font-weight: 600; font-size: 1.15rem;
+    margin: 0.45rem 0 0.6rem; line-height: 1.3;
+  }
+  .turn p { margin: 0.7rem 0; }
+  .turn p:first-of-type { margin-top: 0.4rem; }
+
+  .pillars { margin: 0.6rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.55rem; }
+  .pillars li { padding-left: 1.4rem; position: relative; }
+  .pillars li .lead { font-weight: 700; color: var(--ink); }
+  .pillars li::before {
+    counter-increment: pil; content: counter(pil);
+    position: absolute; left: 0; top: 0.2rem;
+    font-family: var(--font-sans); font-size: 0.68rem; font-weight: 700;
+    color: var(--side); width: 1rem; height: 1rem; line-height: 1rem; text-align: center;
+  }
+  .pillars { counter-reset: pil; }
+
+  .concession {
+    font-style: italic; color: var(--muted); border-left: 2px solid var(--rule-strong);
+    padding-left: 0.8rem; margin: 0.6rem 0;
+  }
+
+  /* ---- citations ---- */
+  .cite {
+    font-family: var(--font-sans); font-size: 0.62em; font-weight: 700;
+    vertical-align: super; line-height: 0; color: var(--steel);
+    text-decoration: none; padding: 0 0.05em;
+  }
+  .cite:hover { text-decoration: underline; }
+  .cite::before { content: "["; }
+  .cite::after { content: "]"; }
+
+  /* ---- fact-check flags ---- */
+  .flags { margin: 0.7rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.5rem; }
+  .flags li { font-size: 0.95rem; display: flex; gap: 0.6rem; align-items: baseline; }
+  .flag {
+    flex: none; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.04em;
+    text-transform: uppercase; padding: 0.12rem 0.42rem; border-radius: 2px; white-space: nowrap;
+    margin-top: 0.15rem;
+  }
+  .flag.good { color: var(--good); background: var(--good-soft); }
+  .flag.warn { color: var(--warn); background: var(--warn-soft); }
+  .flag.bad  { color: var(--bad);  background: var(--bad-soft); }
+
+  /* ---- cross-ex Q&A ---- */
+  .qa { margin-top: 1rem; display: grid; gap: 1rem; }
+  .exchange { border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+  .exchange .q {
+    padding: 0.75rem 1rem; background: var(--pro-soft); border-bottom: 1px solid var(--rule);
+  }
+  .exchange.from-con .q { background: var(--con-soft); }
+  .exchange .a { padding: 0.75rem 1rem; }
+  .exchange .who {
+    font-family: var(--font-sans); font-size: 0.66rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.1em; display: block; margin-bottom: 0.25rem;
+  }
+  .exchange .q .who { color: var(--pro); }
+  .exchange.from-con .q .who { color: var(--con); }
+  .exchange .a .who { color: var(--con); }
+  .exchange.from-con .a .who { color: var(--pro); }
+  .exchange p { margin: 0; font-size: 0.97rem; }
+
+  /* ---- verdict / judges ---- */
+  .verdict-section { margin-top: 3.6rem; }
+  .verdict-head {
+    text-align: center; padding: 2rem 0 1.4rem;
+    border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule);
+  }
+  .verdict-head .eyebrow { display: block; margin-bottom: 0.8rem; }
+  .verdict-head .final {
+    font-family: var(--font-serif); font-weight: 600;
+    font-size: clamp(2rem, 7vw, 3.2rem); line-height: 1; margin: 0; color: var(--con);
+  }
+  .verdict-head .final .sep { color: var(--faint); }
+  .verdict-head .sub { font-family: var(--font-sans); font-size: 0.86rem; color: var(--muted); margin-top: 0.7rem; }
+
+  .scorecard { width: 100%; border-collapse: collapse; margin: 1.8rem 0 0; font-family: var(--font-sans); }
+  .scorecard caption {
+    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.13em; font-weight: 700;
+    color: var(--steel); text-align: left; margin-bottom: 0.7rem;
+  }
+  .scorecard th, .scorecard td { padding: 0.6rem 0.5rem; text-align: left; border-bottom: 1px solid var(--rule); }
+  .scorecard thead th { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--faint); font-weight: 600; }
+  .scorecard td.num, .scorecard th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .scorecard .axis { font-weight: 600; color: var(--ink); font-size: 0.9rem; }
+  .scorecard td.vote { text-align: right; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.06em; color: var(--con); }
+  .scorecard tfoot td { border-bottom: none; border-top: 2px solid var(--rule-strong); font-weight: 700; }
+  .scorecard .win { color: var(--con); font-weight: 700; }
+  .scorecard .lose { color: var(--muted); }
+
+  .judges { display: grid; gap: 1.1rem; margin-top: 2rem; }
+  @media (min-width: 44rem) { .judges { grid-template-columns: repeat(3, 1fr); } }
+  .judge {
+    border: 1px solid var(--rule); border-radius: 4px; padding: 1.1rem 1.15rem;
+    background: var(--surface); border-top: 3px solid var(--steel);
+  }
+  .judge-axis {
+    font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em;
+    font-weight: 700; color: var(--steel);
+  }
+  .judge .tally {
+    font-family: var(--font-sans); font-variant-numeric: tabular-nums;
+    font-size: 0.82rem; color: var(--muted); margin: 0.35rem 0 0.7rem;
+  }
+  .judge .tally b { color: var(--ink); }
+  .judge .tally .to-con { color: var(--con); font-weight: 700; }
+  .judge p { margin: 0; font-size: 0.92rem; line-height: 1.6; }
+
+  .rationale { margin-top: 2rem; }
+
+  /* ---- appendix (full record) ---- */
+  .appendix { margin-top: 3.6rem; }
+  .appendix > .intro { color: var(--muted); font-size: 0.95rem; margin: 1rem 0 1.4rem; }
+  details.doc {
+    border: 1px solid var(--rule); border-radius: 4px; margin-top: 0.7rem;
+    background: var(--surface); border-left: 3px solid var(--side, var(--steel));
+  }
+  details.doc.pro { --side: var(--pro); }
+  details.doc.con { --side: var(--con); }
+  details.doc.panel { --side: var(--steel); }
+  details.doc > summary {
+    cursor: pointer; list-style: none; padding: 0.8rem 1.1rem;
+    display: flex; align-items: baseline; gap: 0.6rem; user-select: none;
+  }
+  details.doc > summary::-webkit-details-marker { display: none; }
+  details.doc > summary::before {
+    content: "+"; font-family: var(--font-mono); color: var(--side, var(--steel));
+    font-weight: 700; font-size: 1rem; line-height: 1.4;
+  }
+  details.doc[open] > summary::before { content: "\2013"; }
+  details.doc > summary .s-side {
+    font-family: var(--font-sans); font-size: 0.68rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.12em; color: var(--side, var(--steel));
+    flex: none;
+  }
+  details.doc > summary .s-title { font-family: var(--font-serif); font-size: 1rem; color: var(--ink); }
+  details.doc > summary:hover .s-title { color: var(--side, var(--steel)); }
+  .doc-body { padding: 0 1.3rem 1.2rem; border-top: 1px solid var(--rule); margin-top: -0.2rem; }
+  .doc-body p { margin: 0.85rem 0; font-size: 0.98rem; }
+  .doc-body .src { color: var(--faint); font-size: 0.82em; }
+  .doc-body h4 {
+    font-family: var(--font-sans); font-size: 0.68rem; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--steel); font-weight: 700; margin: 1.2rem 0 0.3rem;
+  }
+  .doc-body ul { margin: 0.5rem 0; padding-left: 1.2rem; }
+  .doc-body li { margin: 0.35rem 0; font-size: 0.95rem; }
+
+  /* ---- sources register ---- */
+  .sources { margin-top: 3.4rem; border-top: 1px solid var(--rule); padding-top: 1.6rem; }
+  .sources h2 { font-family: var(--font-sans); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.13em; color: var(--steel); font-weight: 700; margin: 0 0 1rem; }
+  .sources ol { margin: 0; padding: 0; list-style: none; counter-reset: src; display: grid; gap: 0.5rem; }
+  .sources li { padding-left: 2.1rem; position: relative; font-size: 0.82rem; line-height: 1.5; color: var(--muted); }
+  .sources li::before {
+    counter-increment: src; content: counter(src);
+    position: absolute; left: 0; top: 0; font-family: var(--font-sans); font-size: 0.7rem;
+    font-weight: 700; color: var(--steel); background: var(--pro-soft);
+    width: 1.5rem; text-align: center; border-radius: 2px; padding: 0.05rem 0;
+  }
+  .sources a { color: var(--steel); text-decoration: none; word-break: break-word; }
+  .sources a:hover { text-decoration: underline; }
+  .sources .title { color: var(--ink); font-family: var(--font-body); }
+
+  .colophon { margin-top: 2.4rem; font-family: var(--font-sans); font-size: 0.74rem; color: var(--faint); line-height: 1.6; }
+
+  a:focus-visible, .cite:focus-visible { outline: 2px solid var(--steel); outline-offset: 2px; border-radius: 2px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { animation: rise 0.6s ease both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  }
+</style>
+<div class="wrap">
+
+  <header class="masthead reveal">
+    <div class="wordmark">Steelman</div>
+    <div class="masthead-sub">A fact-checked adversarial debate · researched, cross-examined, and scored by an independent panel</div>
+  </header>
+
+  <section class="resolution">
+    <span class="eyebrow">The Resolution</span>
+    <h1><span class="quote">&ldquo;</span>Remote work is a net benefit for software companies.<span class="quote">&rdquo;</span></h1>
+
+    <div class="matchup">
+      <div class="corner pro">
+        <div class="side-label">Pro</div>
+        <div class="stance">Remote work delivers a net benefit</div>
+      </div>
+      <div class="vs">versus</div>
+      <div class="corner con">
+        <div class="side-label">Con</div>
+        <div class="stance">Remote work does not net positive for software companies</div>
+      </div>
+    </div>
+
+    <div class="verdict-banner">
+      <span class="verdict-chip">1&ndash;1 Split</span>
+      <span class="vtext">The panel is <strong>split</strong>. The evidence judge did not cast a vote; logic went Con; rebuttal went Pro.</span>
+    </div>
+  </section>
+
+  <section class="register">
+    <h2>What actually held up</h2>
+    <ul>
+      <li><strong>The debate turned on one substitution:</strong> nearly every piece of Pro&rsquo;s strongest evidence &mdash; the Trip.com RCT, the Bloom/Scoop attrition data, the Fortune 100 market signal &mdash; describes <em>hybrid</em> work (two or three days in-office), not fully remote work. Con pressed this throughout and Pro never fully closed the gap.</li>
+      <li><strong>Pro conceded the mentorship point cleanly</strong> &mdash; calling it &ldquo;the strongest individual point in the opponent&rsquo;s case&rdquo; &mdash; and Con conceded that enforcement as a function (enforcement as a <em>floor</em>) could be a net benefit. Both sides converged on structured hybrid as the empirically vindicated model, leaving the resolution&rsquo;s precise referent genuinely contested.</li>
+      <li><strong>The fact-check layer caught live errors on both sides.</strong> Pro correctly identified that Con&rsquo;s &ldquo;50% decline&rdquo; in code feedback does not appear in the primary Harrington/Emanuel paper (which reports an 18.3% narrowing). Con correctly identified that Pro&rsquo;s Unispace citation was dated two years wrong (2023, not 2025) and that Pro&rsquo;s &ldquo;4&times; applicants&rdquo; LinkedIn figure could not be verified in primary sources.</li>
+      <li><strong>Neither side completed the net-benefit calculation.</strong> Con identified costs; Pro identified benefits; neither provided a model summing both columns. Pro correctly pressed this gap throughout, but Pro&rsquo;s own evidence base did not clearly cover fully remote as distinct from hybrid, leaving the affirmative claim logically underdeveloped.</li>
+      <li><strong>This is a verdict on who argued the resolution better, not a policy ruling.</strong> The split reflects genuine ambiguity: the definitional question is contestable, both sides landed meaningful fact-checks, and the strongest empirical consensus vindicates a hybrid arrangement neither side was strictly defending.</li>
+    </ul>
+  </section>
+
+  <!-- PHASE 1-2 -->
+  <div class="phase"><span class="phase-tag"><span class="num">Phase 1&ndash;2</span> &nbsp;Blind Research &amp; Opening Statements</span></div>
+
+  <article class="turn pro">
+    <div class="side-label">Pro &middot; Opening <span class="role">smart-educated-professor</span></div>
+    <h3>Remote work earns its keep on productivity, retention, cost, and talent access</h3>
+    <p class="concession">Two concessions up front: full, unstructured remote work shows more mixed results than structured hybrid, and trust &mdash; not location &mdash; drives productivity. The strongest case is for <em>intentionally designed</em> remote and hybrid arrangements, which is exactly the policy a well-managed software company would adopt.</p>
+    <ul class="pillars">
+      <li><span class="lead">Productivity &mdash; RCT evidence.</span> A randomized controlled trial of 1,612 employees at Trip.com found that employees working from home two days a week are just as productive and just as likely to be promoted as fully office-based peers. Resignations fell 33% among workers who shifted to hybrid. Published in <em>Nature</em>.</li>
+      <li><span class="lead">Retention.</span> Bloom&rsquo;s 2024 research with Scoop Technologies across 800+ companies found employees with genuine schedule flexibility show 25% lower attrition. Unispace&rsquo;s survey found 42% of firms mandating full-time returns experienced higher-than-expected attrition. Payscale: employees without remote options show 14% higher intent to leave.<a class="cite" href="#s2">2</a></li>
+      <li><span class="lead">Cost structure.</span> Average real estate savings of $10,000 per full-time remote employee. The US Patent Office avoided over $65.6 million in real estate costs; Sun Microsystems identified $68 million yearly in telecommuting savings.<a class="cite" href="#s3">3</a></li>
+      <li><span class="lead">Talent access.</span> A LinkedIn Talent Solutions report found companies offering remote roles see four times the number of applicants. Remote hiring in Latin America surged with applicants increasing 285% in five years. 76% of companies say hiring is no longer geography-dependent.<a class="cite" href="#s4">4</a></li>
+      <li><span class="lead">Market validation.</span> Of the 2025 Fortune 100 Best Companies to Work For, 97 support remote or hybrid work &mdash; the near-unanimous adoption of remote/hybrid models is a strong market signal from the most analytically rigorous organizations in the world.<a class="cite" href="#s5">5</a></li>
+    </ul>
+  </article>
+
+  <article class="turn con">
+    <div class="side-label">Con &middot; Opening <span class="role">smart-educated-professor</span></div>
+    <h3>Collaboration deficits, mentorship collapse, and security costs make the ledger negative</h3>
+    <p class="concession">Concession: hybrid work &mdash; two to three days per week in-office &mdash; has the strongest empirical support. The question is not &ldquo;is some flexibility ever good?&rdquo; but whether remote work as a primary or full-time arrangement is a net benefit. That is a much harder case to make.</p>
+    <ul class="pillars">
+      <li><span class="lead">Collaboration and innovation deficit.</span> A study of 61,000 Microsoft employees published in <em>Nature Human Behaviour</em> found remote work caused workers to become more siloed, engage in fewer real-time conversations, and caused the share of collaboration time spent with cross-group connections to drop ~25%. A study of 48,000 IT professionals found that quality of ideas suffered during WFH periods.<a class="cite" href="#s6">6</a><a class="cite" href="#s7">7</a></li>
+      <li><span class="lead">Mentorship and knowledge transfer crisis.</span> University of Virginia research found coders in the same building received 20% more feedback than distributed peers. In remote roles, organic mentorship is largely absent; junior developers may hesitate to interrupt remote colleagues.<a class="cite" href="#s8">8</a></li>
+      <li><span class="lead">Cybersecurity cost multiplier.</span> Remote work increased the average cost of a data breach. 54% of IT professionals consider remote workers to pose a greater security risk. In 2024, the global average cost of a data breach reached $4.88 million, a 10% increase per IBM.<a class="cite" href="#s9">9</a></li>
+      <li><span class="lead">Bloom himself says &ldquo;mixed.&rdquo;</span> Bloom&rsquo;s own research finds fully remote working has &ldquo;more mixed impacts on productivity&rdquo; and that fully remote work is associated with 10&ndash;20% lower productivity for collaborative knowledge work.<a class="cite" href="#s1">1</a></li>
+      <li><span class="lead">Market is reversing.</span> Compared to two years ago, when 5% of Fortune 100 desk workers were fully in-office, those employees now face policies that are 54% fully in-office. The most analytically rigorous organizations in the world are walking back remote arrangements at scale.<a class="cite" href="#s10">10</a></li>
+    </ul>
+  </article>
+
+  <!-- PHASE 3 -->
+  <div class="phase"><span class="phase-tag"><span class="num">Phase 3</span> &nbsp;Fact-Check &amp; Rebuttal</span></div>
+
+  <article class="turn pro">
+    <div class="side-label">Pro fact-checks Con</div>
+    <ul class="flags">
+      <li><span class="flag good">Accurate</span><span>Microsoft 61,000-employee study; Nadella &ldquo;hybrid paradox&rdquo; quote; 48,000 IT professionals innovation study; Bloom &ldquo;mixed&rdquo; productivity for full remote &mdash; all verified.</span></li>
+      <li><span class="flag good">Accurate but incomplete</span><span>The 61,000-employee Microsoft study was conducted during pandemic emergency transition, not a designed remote policy. Authors phrased conclusions as hypotheses (&ldquo;may have a harder time&rdquo;), not proven causal findings.</span></li>
+      <li><span class="flag warn">Cherry-picked</span><span>The 48,000 IT professionals innovation study measured an idea-submission incentive program at one Indian IT firm &mdash; a narrow context not representative of general software R&amp;D. Counter-evidence from the <em>Journal of Knowledge Management</em> showing remote work can amplify innovation was suppressed.</span></li>
+      <li><span class="flag bad">Misrepresented</span><span>The &ldquo;50% decline&rdquo; in code feedback does not appear in the primary Harrington/Emanuel UVA paper. The actual paper reports an 18.3% narrowing of a proximity advantage &mdash; not a 50% collapse in total feedback. Con&rsquo;s cited source was a secondary wellness blog, not the primary paper.</span></li>
+      <li><span class="flag warn">Misrepresented</span><span>Con cited $137,000 as the remote-work breach cost increase, but Con&rsquo;s own cited IBM primary source shows $1.07 million higher costs when remote work is a contributing factor &mdash; nearly eight times larger. The figures are internally inconsistent.</span></li>
+    </ul>
+    <p><strong>Rebuttal.</strong> Con&rsquo;s strongest point is junior engineer mentorship &mdash; conceded. The collaboration/silos finding is real but draws on pandemic emergency data, measures communication patterns not output, and is from a single unusually large company. Cybersecurity is a manageable, solvable cost: experts prescribe better policy, not abandonment of remote work. Innovation evidence is genuinely mixed, meaning the net-benefit question turns on retention, cost, and talent access dimensions where evidence is clearly positive. The opponent&rsquo;s market-reversal argument reflects Fortune 100 monopsony power unavailable to typical software companies, not rational optimization for productivity.</p>
+  </article>
+
+  <article class="turn con">
+    <div class="side-label">Con fact-checks Pro</div>
+    <ul class="flags">
+      <li><span class="flag bad">Misrepresented &mdash; category error</span><span>The Trip.com RCT flagship study is explicitly a study of employees working two days at home, three in office. The authors call it hybrid. Bloom calls it hybrid. The <em>Nature</em> paper calls it hybrid. This does not vindicate &ldquo;remote work.&rdquo;</span></li>
+      <li><span class="flag warn">Accurate but qualifier omitted</span><span>The 25% lower attrition figure is traceable, but the word &ldquo;genuine&rdquo; matters: remote workers required to be on camera during fixed hours or subjected to monitoring do not show the same retention benefit &mdash; in some cases leaving at higher rates than fully in-office workers.</span></li>
+      <li><span class="flag bad">Misrepresented &mdash; wrong year</span><span>The Unispace survey is labeled &ldquo;2025&rdquo; by Pro, but it was published in May 2023. A two-year dating error on a key citation. Additionally, Unispace is an office design firm &mdash; a conflict of interest Pro did not disclose.</span></li>
+      <li><span class="flag bad">Misrepresented &mdash; inflated</span><span>The &ldquo;4&times; applicants&rdquo; LinkedIn figure cannot be verified in a primary LinkedIn Talent Solutions report. LinkedIn&rsquo;s own data shows remote posts attracted ~2.5&times; their proportional share of applications. Furthermore, remote job postings fell from 20% of listings in March 2022 to barely 14% by November 2022.</span></li>
+      <li><span class="flag warn">Cherry-picked and reversed</span><span>The &ldquo;97 of Fortune 100 support remote or hybrid&rdquo; market signal is contradicted by the current trend: 54% of Fortune 100 desk workers are now fully in-office, up from 5% two years ago. The same market logic cuts against Pro.</span></li>
+      <li><span class="flag warn">Unsupported as primary sources</span><span>Sun Microsystems $68M and US Patent Office $65.6M figures circulate in aggregator posts without primary documentation and predate modern fully-remote software engineering at scale. 75% of global business leaders have actually <em>increased</em> their real estate portfolio despite remote work growth, undercutting the hard-dollar savings claim.</span></li>
+    </ul>
+    <p><strong>Rebuttal.</strong> Pro&rsquo;s entire case rests on evidence about hybrid work while defending a proposition about remote work. Bloom himself frames fully remote as a &ldquo;choice under trade-off&rdquo; &mdash; not a clear net positive &mdash; and reserves his unambiguous win verdict for hybrid. The attrition benefit is conditional on autonomy, not merely location. The market signal Pro invokes is now running backwards. The honest counterfactual is structured hybrid: it preserves the floor benefits Pro cites without the collaboration, mentorship, and security costs Pro cannot rebut.</p>
+  </article>
+
+  <!-- PHASE 4 -->
+  <div class="phase"><span class="phase-tag"><span class="num">Phase 4</span> &nbsp;Cross-Examination</span></div>
+  <p style="color:var(--muted); font-size:0.95rem; margin-top:1.2rem;">Two rounds of cross-examination converged on the same structural tension: <strong>does &ldquo;remote work&rdquo; in the resolution encompass remote-capable/hybrid arrangements, or is it restricted to fully-remote work?</strong> Pro argued the real-world binary is &ldquo;flexibility vs. mandatory full-time office&rdquo;; Con argued Pro was citing hybrid evidence to defend a remote-work resolution &mdash; a category substitution at the heart of the case.</p>
+
+  <div class="qa">
+    <div class="exchange from-con">
+      <div class="q"><span class="who">Con asks Pro (R1)</span><p>Given that research consistently shows remote work underperforms specifically on collaborative, creative, and complex cognitive tasks &mdash; the very tasks that generate a software company&rsquo;s competitive advantage &mdash; how can you maintain that the innovation dimension is merely &ldquo;one mixed variable&rdquo; to be averaged against retention and cost savings? Isn&rsquo;t a deficit in the highest-value activities a structural, not marginal, problem?</p></div>
+      <div class="a"><span class="who">Pro answers</span><p>Three responses: (1) GitHub&rsquo;s 2023 developer survey found 87% of developers prefer remote/hybrid and code output metrics &mdash; commits, pull requests, review turnaround &mdash; show no decline in remote settings; (2) modern software collaboration is structured, asynchronous, and tool-mediated by design, making the co-location premium a 2005 assumption applied to 2025 tooling; (3) even granting a partial innovation cost, Bloom explicitly states cost and talent savings in fully remote models can exceed the productivity discount, producing net-positive profitability. The opponent identified a debit but provided no model outweighing the credit column.</p></div>
+    </div>
+    <div class="exchange from-con">
+      <div class="q"><span class="who">Con asks Pro (R1)</span><p>Gallup&rsquo;s data shows fully remote workers report higher stress, loneliness, and lower well-being than hybrid workers while staying at jobs longer. Does that constitute genuine organizational benefit &mdash; or is it closer to &ldquo;captive retention&rdquo; where workers stay not because the arrangement is flourishing but because flexibility is valuable enough to tolerate the costs?</p></div>
+      <div class="a"><span class="who">Pro answers</span><p>The &ldquo;captive retention&rdquo; framing collapses on Gallup&rsquo;s own data: fully remote workers are the <em>most engaged</em> cohort at 31% &mdash; higher than hybrid at 23% and on-site at 23%. Engagement measures discretionary effort and organizational commitment, not just presence. Workers who are highly engaged but personally stressed are still delivering high organizational value. The wellbeing gap points toward hybrid design as the optimum &mdash; not toward abandoning flexible work. Gallup&rsquo;s own prescription is to invest in intentional connection, not mandate office return.</p></div>
+    </div>
+    <div class="exchange">
+      <div class="q"><span class="who">Pro asks Con (R1)</span><p>Your most powerful claim is that Bloom&rsquo;s own research shows a &ldquo;10&ndash;20% productivity penalty&rdquo; for fully remote work. But the same Stanford SIEPR paper, in the same paragraph, states that fully remote work &ldquo;can generate even larger cost reductions from space savings and global hiring.&rdquo; You quoted the cost and dropped the benefit from the identical sentence. Do you accept that Bloom&rsquo;s framework is a net-benefit calculation &mdash; not a simple productivity condemnation &mdash; and if so, what is your affirmative evidence that cost savings do <em>not</em> outweigh the 10% discount?</p></div>
+      <div class="a"><span class="who">Con answers</span><p>Partial concession: yes, Bloom argues cost savings can in principle offset the productivity discount. But the savings assume companies <em>shed</em> real estate &mdash; and dramatic cuts are &ldquo;more the exception than the rule,&rdquo; with companies locked into 10&ndash;15 year leases. Bloom himself frames full remote as a &ldquo;choice under trade-off&rdquo; and says companies must &ldquo;accept some cultural trade-offs in exchange for lower costs.&rdquo; That is a conditional option, not a net-positive verdict. His unambiguous endorsement is reserved for hybrid.</p></div>
+    </div>
+    <div class="exchange">
+      <div class="q"><span class="who">Pro asks Con (R1)</span><p>Peer-reviewed research shows RTO mandates cause increased attrition more pronounced among women, senior employees, and more skilled workers, with job vacancy duration increasing 23% and hire rates declining 17%. If RTO mandates cause documented brain drain even at Fortune 100 firms that can absorb the cost, what is your affirmative evidence that a mid-size software company should treat Fortune 100 RTO policies as a rational model to emulate?</p></div>
+      <div class="a"><span class="who">Con answers</span><p>I am not defending five-day mandates &mdash; that is not the CON position. The finding that rigid mandates cause brain drain is evidence against rigid mandates, not evidence <em>for</em> remote work as a net benefit. The resolution is not &ldquo;full RTO vs. remote work&rdquo; &mdash; it is &ldquo;remote work vs. the full range of alternatives,&rdquo; including structured hybrid, which consistently outperforms both extremes. Pro&rsquo;s question validates the CON thesis: structured hybrid is the optimum. Pro keeps citing hybrid evidence and asking judges to credit it to remote.</p></div>
+    </div>
+  </div>
+
+  <!-- PHASE 5 -->
+  <div class="phase"><span class="phase-tag"><span class="num">Phase 5</span> &nbsp;Closing Statements</span></div>
+
+  <article class="turn pro">
+    <div class="side-label">Pro &middot; Closing</div>
+    <p>&ldquo;Let me give the judges an honest audit. I conceded real ground: full unstructured remote has collaboration costs; junior engineer mentorship degrades; fully remote workers report more loneliness. These are genuine entries on the ledger. But the opponent never answered the decisive question across any phase of this debate: do those costs, properly quantified, exceed the documented benefits? They identified debits and asked you to assume the ledger is negative. That is not a net-benefit analysis &mdash; it is a cost inventory. Four dimensions favor Pro strongly or clearly: retention (25&ndash;33% attrition reduction, highest engagement at 31%), cost structure ($10K+/employee savings, never quantifiably rebutted), talent access (global pool, applicant premium, core claim undefeated), and market signal (broader U.S. labor market stable at hybrid; RTO mandates documented to cause brain drain). One dimension &mdash; mentorship &mdash; genuinely favors Con. The remainder are either manageable or contested. The definitional argument that &lsquo;remote work means hybrid in 2025 policy&rsquo; is the honest reading of the real-world question software companies actually face. The evidence has spoken. The proposition is affirmed.&rdquo;</p>
+  </article>
+
+  <article class="turn con">
+    <div class="side-label">Con &middot; Closing</div>
+    <p>&ldquo;Let me show you the shape of what just happened. Pro&rsquo;s flagship study &mdash; the Trip.com RCT, their gold standard &mdash; is explicitly a study of three days in office, two at home. The authors call it hybrid. Bloom calls it hybrid. Their 25% attrition figure comes from workers with &lsquo;genuine schedule flexibility&rsquo; &mdash; not full remote. Their Fortune 100 market signal now shows 54% of those same companies mandating fully in-office work. Their cost savings assume companies shed real estate &mdash; but 75% of global business leaders have actually <em>increased</em> their real estate portfolios. The Microsoft 61,000-employee study was tagged [ACCURATE] by Pro &mdash; the mechanism was never rebutted with peer-reviewed evidence showing designed remote work preserves cross-group collaboration. The mentorship deficit was conceded outright by Pro as their &lsquo;strongest individual point.&rsquo; By Pro&rsquo;s own closing answer, Bloom frames full remote as a &lsquo;choice under trade-off&rsquo; &mdash; not a clear net positive. That is the CON thesis, stated in Pro&rsquo;s own words. You cannot build a PRO case for <em>remote work</em> entirely out of evidence about <em>hybrid work</em>. The substitution did not work. The ledger does not balance. The CON position stands.&rdquo;</p>
+  </article>
+
+  <!-- PHASE 6 -->
+  <section class="verdict-section">
+    <div class="phase"><span class="phase-tag"><span class="num">Phase 6</span> &nbsp;The Panel</span></div>
+
+    <div class="verdict-head reveal">
+      <span class="eyebrow">Split Verdict</span>
+      <p class="final">Split <span class="sep">&middot;</span> 1&ndash;1</p>
+      <div class="sub">The resolution is unresolved. The evidence judge did not cast a directional vote; logic went Con; rebuttal went Pro.</div>
+    </div>
+
+    <table class="scorecard">
+      <caption>Scores by axis (0&ndash;10)</caption>
+      <thead>
+        <tr><th>Judge / Axis</th><th class="num">Pro</th><th class="num">Con</th><th class="vote">Vote</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="axis">Evidence</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="vote">No vote</td></tr>
+        <tr><td class="axis">Logic</td><td class="num lose">6.0</td><td class="num win">7.0</td><td class="vote">Con</td></tr>
+        <tr><td class="axis">Rebuttal</td><td class="num win">7.0</td><td class="num lose">6.0</td><td class="vote">Pro</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><td class="axis">Panel</td><td class="num win">1 vote</td><td class="num win">1 vote</td><td class="vote">Split</td></tr>
+      </tfoot>
+    </table>
+
+    <div class="judges">
+      <div class="judge">
+        <div class="judge-axis">Evidence</div>
+        <div class="tally">Pro &mdash; &middot; Con &mdash; &middot; <span style="color:var(--muted)">No directional vote</span></div>
+        <p>Both sides demonstrated high evidentiary sophistication. Pro&rsquo;s most important catch &mdash; the &ldquo;50% feedback decline&rdquo; traced to an 18.3% narrowing in the primary Harrington/Emanuel paper &mdash; was well-executed and accurate. Con correctly caught Pro&rsquo;s Unispace year error (2023 vs. 2025) and the &ldquo;4&times; applicants&rdquo; LinkedIn figure as unverifiable in primary sources. Con&rsquo;s best-anchored number, the Bloom 10&ndash;20% productivity penalty, is confirmed by the Stanford SIEPR primary paper. Pro had more undefended opening citations (Sun Microsystems, US Patent Office, Payscale figures). Neither side&rsquo;s evidence base cleanly covered &ldquo;fully remote&rdquo; as distinct from &ldquo;hybrid,&rdquo; making a directional evidence verdict unjustifiable. Scored but no vote cast.</p>
+      </div>
+      <div class="judge">
+        <div class="judge-axis">Logic</div>
+        <div class="tally">Pro <b>6.0</b> &middot; <span class="to-con">Con 7.0</span></div>
+        <p>The central logical dispute is definitional: does &ldquo;remote work&rdquo; encompass hybrid, or is it restricted to fully-remote arrangements? Con&rsquo;s definitional argument is logically sharper &mdash; it gives &ldquo;remote work&rdquo; specific content and correctly notes that Pro&rsquo;s own authorities (Bloom, Trip.com) label their evidence &ldquo;hybrid.&rdquo; Pro&rsquo;s strongest logical move &mdash; that Con never completed the net-benefit calculation &mdash; is correct but cannot overcome the validity gap in Pro&rsquo;s own evidence base. Con&rsquo;s flaw is that its own position lands on &ldquo;structured hybrid is better,&rdquo; which does not positively defeat the resolution. On balance, Con&rsquo;s definitional precision and use of Pro&rsquo;s own authorities against them edges the logic axis.</p>
+      </div>
+      <div class="judge">
+        <div class="judge-axis">Rebuttal</div>
+        <div class="tally"><span class="to-pro">Pro 7.0</span> &middot; Con <b>6.0</b></div>
+        <p>Pro executed more damaging fact-checks: the &ldquo;50% feedback decline&rdquo; catch was the single most precise evidentiary correction in the debate; the Bloom cost-offset surfacing turned Con&rsquo;s own citation into Pro evidence; the Fortune 100 monopsony rebuttal (University of Pittsburgh) was introduced and never meaningfully countered by Con. Con&rsquo;s &ldquo;captive retention&rdquo; argument was logically interesting but partially defused by Gallup&rsquo;s own engagement data showing fully remote workers at 31% engagement &mdash; highest of all cohorts. Con&rsquo;s failure to ever produce a net-negative <em>calculation</em> was pressed repeatedly by Pro and never answered. Pro left exchanges with more of its structural case intact.</p>
+      </div>
+    </div>
+
+    <div class="rationale">
+      <p>The split reflects a debate that was genuinely unresolved at its core. <strong>The definitional question &mdash; whether &ldquo;remote work&rdquo; encompasses hybrid arrangements &mdash; was never settled, and the resolution&rsquo;s verdict depends almost entirely on which reading prevails.</strong> Con wins the logic axis because Pro&rsquo;s evidence base persistently described hybrid while claiming credit for remote; Pro wins the rebuttal axis because Con never produced a net-negative calculation and Pro landed the debate&rsquo;s most precise fact-check. The evidence judge found both sides too evidentiary sophisticated, and too entangled on the hybrid/remote distinction, to cast a directional vote. The strongest empirical consensus in this debate &mdash; Bloom&rsquo;s own RCT, the Trip.com study, the Scoop Technologies data &mdash; vindicates structured hybrid work, which is a distinct arrangement neither side was strictly defending. That ambiguity at the center of the resolution is the honest reason for the split.</p>
+    </div>
+  </section>
+
+  <!-- APPENDIX -->
+  <section class="appendix">
+    <div class="phase"><span class="phase-tag">Appendix &middot; The Full Record</span></div>
+    <p class="intro">The digest above is the reading version. Every statement, cross-examination turn, and complete judge opinion is reproduced verbatim below &mdash; expand any entry. Source titles map to the numbered register that follows.</p>
+
+    <details class="doc pro">
+      <summary><span class="s-side">Pro</span><span class="s-title">Opening Statement</span></summary>
+      <div class="doc-body">
+        <h4>Framing the Proposition</h4>
+        <p>Distinguished judges, I argue a precise thesis: when we weigh all material costs and benefits to a software company &mdash; productivity, financial performance, talent access, and retention &mdash; the evidence demonstrates a decisive net positive for remote and hybrid work arrangements. I will argue this from peer-reviewed research, government data, and large-scale empirical studies. I will be honest about the limits of the evidence, because intellectual honesty strengthens, not weakens, a well-grounded case.</p>
+        <h4>I. Productivity: The Evidence Is Settled Enough to Act On</h4>
+        <p>The most intellectually serious objection to remote work is the productivity question. Let me address it directly with the gold standard of evidence: randomized controlled trials.</p>
+        <p>Stanford University researchers published a randomized control trial of 1,612 employees at Trip.com &mdash; a technology company &mdash; and announced: &ldquo;The results are clear: Hybrid work is a win-win-win for employee productivity, performance, and retention.&rdquo;</p>
+        <p>The study found that employees who work from home two days a week are just as productive and just as likely to be promoted as their fully office-based peers. On the critical measure of turnover, resignations fell by 33% among workers who shifted to a hybrid schedule.</p>
+        <p>This is not a survey or a self-report &mdash; it is a randomized experiment, published in Nature, the most prestigious scientific journal in the world. Notably, managers predicted at the outset that remote working would hurt productivity &mdash; only to change their minds by the time the experiment ended. The study confirms that concerns that hybrid work does more harm than good are overblown.</p>
+        <p>I will concede one nuance here: full, unstructured remote work shows more mixed results than structured hybrid. The research suggests that trust, not location, drives productivity. The strongest case is for intentionally designed remote and hybrid arrangements &mdash; which is exactly the policy a well-managed software company would adopt.</p>
+        <h4>II. Retention: The Most Undervalued Financial Argument</h4>
+        <p>Replacing a senior software engineer costs an estimated 50&ndash;200% of their annual salary in recruiting, onboarding, and lost institutional knowledge. Remote work is arguably the single most cost-effective retention tool available.</p>
+        <p>The most widely cited finding on remote work and retention comes from Stanford economist Nicholas Bloom, whose 2024 research with Scoop Technologies tracked hybrid and fully remote attrition against in-office baselines across more than 800 companies. Employees with genuine schedule flexibility showed 25% lower attrition than their full-time in-office counterparts.</p>
+        <p>71% of managers said remote or hybrid work makes their teams more productive; only 11% said it makes them less productive. A Stanford/Nature study found a 33% drop in employee resignations when workers shifted from full-time office to a hybrid schedule. A 33% reduction in turnover means fewer recruiting costs, less institutional knowledge loss, and more stable teams. For employers, hybrid work pays for itself in retention alone.</p>
+        <p>The inverse is equally telling: Unispace&rsquo;s 2025 Global Workplace Insights survey found that among companies mandating full-time in-office returns, 42% experienced higher-than-expected attrition in the six months following the return. Return-to-office mandates are not a free lunch &mdash; they carry a measurable attrition tax.</p>
+        <p>According to Payscale&rsquo;s 2023 research, employees without remote work options show a 14% higher intent to leave their roles, clearly linking remote work flexibility to improved retention.</p>
+        <h4>III. Cost Structure: Real Estate and Operational Savings</h4>
+        <p>Remote work directly improves the P&amp;L of software companies through hard dollar savings. The average real estate savings per full-time remote employee is $10,000. No office space also means no utility, cleaning, catering, equipment, or security costs. The US Patent Office, where 80% of eligible staff teleworks, avoided over $65.6 million in real estate costs since launching its remote work program.</p>
+        <p>Sun Microsystems identified telecommuting-prompted savings of $68 million yearly in real estate costs; Dow Chemical and Nortel reported saving over 30% on costs unrelated to real estate.</p>
+        <p>For a software company, where the primary cost is human capital, these savings are transformative. They can be reinvested in engineering talent, R&amp;D, or competitive compensation.</p>
+        <h4>IV. Talent Access: The Structural Competitive Advantage</h4>
+        <p>Software companies compete in a global market for a scarce resource: elite engineering talent. Geography-constrained hiring is a structural disadvantage.</p>
+        <p>Global talent access has skyrocketed because of remote hiring. A LinkedIn Talent Solutions report found that companies that offer remote roles see four times the number of applicants compared to companies offering only on-site positions &mdash; particularly strong for technical roles.</p>
+        <p>Remote work has created a borderless talent market, allowing companies to hire the best professionals regardless of location. Remote hiring in Latin America alone has surged since 2020, with applicants increasing by 285% in five years.</p>
+        <p>76% of companies say hiring is no longer geography-dependent with remote work, which widens their candidate pool, increases diversity, and strengthens retention.</p>
+        <p>This is not merely a recruitment metric &mdash; it is a strategic moat. A software company that can hire the best engineer in Warsaw, Bangalore, or São Paulo, rather than only those within commuting distance of San Francisco, has a structural edge over its office-bound competitors.</p>
+        <h4>V. The Market Has Spoken</h4>
+        <p>Of the companies on the 2025 Fortune 100 Best Companies to Work For list, 97 support remote or hybrid work. These companies are not naive about productivity &mdash; they are the most analytically rigorous, talent-competitive organizations in the world. Their near-unanimous adoption of remote/hybrid models is the strongest possible market signal.</p>
+        <p>Companies offering flexible work arrangements see 76% greater retention and 78% higher engagement. The savings from reduced turnover alone can justify adopting flexible remote work policies for most companies.</p>
+        <h4>Conclusion</h4>
+        <p>The proposition is not that remote work is perfect, or that every role benefits equally. The proposition is that remote work is a net benefit for software companies &mdash; and the evidence is clear: productivity is neutral to positive (RCT evidence, Nature); retention is strongly positive (25&ndash;33% lower attrition); cost structure is strongly positive ($10K+ per employee savings); talent access is strongly positive (4&times; applicants, global pool); market validation is overwhelming (97/100 best companies). The net calculus is unambiguous. Remote work, designed thoughtfully, is one of the highest-ROI organizational policies available to a software company today. I rest my opening case.</p>
+      </div>
+    </details>
+
+    <details class="doc con">
+      <summary><span class="s-side">Con</span><span class="s-title">Opening Statement</span></summary>
+      <div class="doc-body">
+        <h4>I. Framing the Debate</h4>
+        <p>Before a single statistic is offered, we must be precise about the resolution&rsquo;s terms. &ldquo;Net benefit&rdquo; is a total-ledger claim. It means benefits outweigh costs when all dimensions &mdash; productivity, innovation, knowledge transfer, security, and organizational health &mdash; are summed. My opponents need to win the whole ledger. I only need to demonstrate that the costs are serious, systematic, and insufficiently offset. The evidence strongly favors that conclusion.</p>
+        <p>I will also make one honest concession at the outset: hybrid work &mdash; defined as two to three days per week in-office &mdash; has the strongest empirical support and is, in many ways, a vindication of my position, not my opponent&rsquo;s. The question is not &ldquo;is some flexibility ever good?&rdquo; but rather &ldquo;is remote work, as a primary or full-time organizational arrangement, a net benefit?&rdquo; That is a much harder case to make.</p>
+        <h4>II. The Collaboration &amp; Innovation Deficit</h4>
+        <p>The most powerful evidence against full remote work comes from the domain where software companies live or die: innovation and cross-team collaboration.</p>
+        <p>A landmark study of over 61,000 Microsoft employees found that working from home caused workers to become more siloed in how they communicate, engage in fewer real-time conversations, and spend fewer hours in meetings. This was published in Nature Human Behaviour, one of the highest-prestige outlets in the social sciences. The findings suggest that a full-time remote workforce may have a harder time acquiring and sharing new information &mdash; which could have implications for productivity and innovation among information workers down the road.</p>
+        <p>The network effects are particularly alarming. Remote work caused the share of collaboration time employees spent with cross-group connections to drop by about 25% of the pre-pandemic level. And crucially, many of the effects of firm-wide remote work were driven as much by effects on collaborators as effects on oneself &mdash; suggesting that even if firms were to adopt arrangements where some employees return to the office, the effects on collaboration patterns would still be present, albeit somewhat mitigated.</p>
+        <p>Microsoft CEO Satya Nadella calls this ability of remote work to simultaneously improve heads-down productivity and harm creativity the hybrid work paradox. This is not an anti-remote-work ideologue speaking &mdash; this is the CEO of one of the world&rsquo;s largest technology companies acknowledging the structural tension.</p>
+        <p>And on innovation specifically, the data from large IT firms is damning. A study of over 48,000 IT professionals found that innovation suffers during remote work: while the quantity of ideas did not change during the work-from-home period, the quality of ideas suffered, and during the later hybrid period, the quantity of submitted ideas also fell. Research further documents that remote work reduces the number of collaborators, so network degree shrinks &mdash; bridging activity is also reduced, and networks are smaller and consist of more disconnected clusters.</p>
+        <h4>III. The Mentorship &amp; Knowledge Transfer Crisis</h4>
+        <p>Software companies are not factories. Their primary asset is human capital &mdash; specifically the transmission of tacit knowledge from senior to junior engineers. Remote work systematically breaks this pipeline.</p>
+        <p>Research from the University of Virginia found that coders in the same building received 20% more feedback than those on distributed teams &mdash; and with a shift to remote work, the exchange of feedback on code saw a 50% decline compared to the period when the team shared a physical workspace.</p>
+        <p>The mechanism is intuitive but consequential. In a remote role, organic mentorship is largely absent: junior developers may hesitate to interrupt remote colleagues with what feel like minor questions, and spontaneous learning moments are rare &mdash; everything often needs to be scheduled. For employees in junior positions especially, proximity bias could have negative impacts on the ability to learn new skills and grow their careers &mdash; ultimately stymying the long-term growth and development of those working out of the office, even in a part-time capacity.</p>
+        <p>This is a compounding generational problem. Software companies that fail to mentor junior engineers today are weakening their senior engineering bench in five to ten years.</p>
+        <h4>IV. The Cybersecurity Cost Multiplier</h4>
+        <p>Software companies handle source code, customer data, and intellectual property &mdash; assets that are extraordinarily high-value targets. Remote work dramatically expands the attack surface.</p>
+        <p>Remote work has increased the average cost of a data breach by $137,000. 54% of IT professionals consider remote workers to pose a greater security risk than traditional workers. In 2024, the global average cost of a data breach reached $4.88 million, a 10% increase over the previous year, according to the IBM Cost of a Data Breach Report. Remote work has also expanded the potential attack surface for cybercriminals. For a software company, a breach isn&rsquo;t just a financial event &mdash; it is an existential reputational one.</p>
+        <h4>V. Conceding Carefully &mdash; And Turning It Against the Pro Side</h4>
+        <p>I will be intellectually honest: fully remote employees are typically slightly less productive, but it lowers costs for companies at the same time. And Bloom&rsquo;s celebrated Nature study does show that employees who work from home for two days a week are just as productive and as likely to be promoted as their fully office-based peers.</p>
+        <p>But notice precisely what this concedes and what it does not. Two days at home, three in office &mdash; that is hybrid, not &ldquo;remote work.&rdquo; My opponents must defend remote work as a net benefit. Bloom&rsquo;s own finding is that fully remote working has &ldquo;more mixed impacts on productivity&rdquo; &mdash; his word is mixed, not positive. The pro-remote evidence, on close inspection, is actually evidence for hybrid work &mdash; which is a vindication of my argument that full remote is insufficient.</p>
+        <h4>VI. Synthesis</h4>
+        <p>The preponderance of high-quality evidence &mdash; from Nature, from Microsoft Research, from Berkeley and Virginia and Stanford &mdash; tells a coherent, consistent story: remote work provides individual-level benefits (flexibility, commute reduction, satisfaction) while imposing organization-level costs (siloization, innovation decline, mentorship collapse, security exposure). For individuals, it may be a net benefit. For software companies as institutions, the ledger does not balance in remote work&rsquo;s favor.</p>
+        <p>The resolution asks about companies, not workers. On those terms, the evidence is clear. The CON position stands.</p>
+      </div>
+    </details>
+
+    <details class="doc pro">
+      <summary><span class="s-side">Pro</span><span class="s-title">Fact-Check &amp; Rebuttal</span></summary>
+      <div class="doc-body">
+        <h4>Part A: Fact-Check of Opponent&rsquo;s Claims</h4>
+        <p><strong>Claim 1 &mdash; Microsoft/61,000-employee study: ✅ ACCURATE but critically INCOMPLETE in framing.</strong> The study did find that remote work caused workers to become more siloed, with cross-group collaboration dropping ~25%. The statistic is real. However, the opponent omits a critical methodological caveat: this study captured a pandemic emergency transition &mdash; not a designed remote work policy. The study was conducted in the early days of the COVID-19 pandemic. Extrapolating emergency-mode behavior in 2020 to well-designed remote and hybrid arrangements in 2025 is a significant inferential leap the opponent does not justify. Furthermore, the study&rsquo;s own authors were measured in their conclusions: the findings suggest that a full-time remote workforce may have a harder time acquiring and sharing new information &mdash; phrased as a hypothesis, not a proven causal finding.</p>
+        <p><strong>Claim 2 &mdash; Satya Nadella &ldquo;hybrid paradox&rdquo;: ✅ ACCURATE.</strong> Documented Nadella quote, widely reported. Not contested.</p>
+        <p><strong>Claim 3 &mdash; 48,000 IT professionals innovation study: ✅ ACCURATE but ⚠️ CHERRY-PICKED.</strong> The study is real. But the opponent omits that innovation was not a core part of these employees&rsquo; work &mdash; the company encouraged it via monetary incentives. An idea-submission incentive program at one Indian IT firm is a narrow measure, not general software R&amp;D output. More importantly, there exists contradicting peer-reviewed evidence: research published in the Journal of Knowledge Management found a positive association between remote work and employee productivity, with knowledge sharing amplifying the positive relationship between remote work and innovation. The opponent cherry-picks one study while suppressing contradicting evidence.</p>
+        <p><strong>Claim 4 &mdash; &ldquo;50% decline&rdquo; in code feedback: ❌ MISREPRESENTED.</strong> The University of Virginia study (Emanuel &amp; Harrington, NBER) is real. The actual paper reports that when offices were open, engineers on co-located teams received 23.9% more comments than engineers on multi-building teams &mdash; and once offices closed, this advantage narrowed by 18.3%. That is an 18.3% narrowing of an existing proximity advantage &mdash; not a 50% collapse in total feedback. The &ldquo;50% decline&rdquo; figure appears to be either from a different, uncited source or a significant exaggeration. The opponent&rsquo;s cited source (Wellable.co) is a wellness blog, not the primary paper. [UNSUPPORTED for the 50% figure.]</p>
+        <p><strong>Claim 5 &mdash; $137,000 breach cost increase: ⚠️ MISREPRESENTED.</strong> The opponent&rsquo;s own IBM source shows $1.07 million higher in breaches where remote work was a contributing factor &mdash; nearly eight times the $137,000 figure used. The figures are internally inconsistent. Crucially, this is also a manageable, solvable cost: experts conclude employers should not end all remote working arrangements and offer cybersecurity as a policy prescription, not a verdict against remote work.</p>
+        <p><strong>Claim 6 &mdash; Bloom &ldquo;mixed&rdquo; productivity: ✅ ACCURATE.</strong> Conceded in Pro&rsquo;s own opening. Not contested.</p>
+        <h4>Part B: Rebuttal</h4>
+        <p><strong>Concession 1:</strong> The collaboration/silos finding is real and deserves weight. But judges must weigh three critical limitations: (1) it studies pandemic emergency remote work, not designed remote policy; (2) it measures communication patterns, not output; (3) it is a single company &mdash; Microsoft, an unusually large, complex bureaucracy whose dynamics may not generalize to a 50-person software startup or 200-person SaaS firm.</p>
+        <p><strong>Concession 2:</strong> Junior engineer mentorship is a genuine concern. Young engineers who worked remotely would get 20% less feedback from colleagues. This is real. I concede the mentorship challenge for junior engineers is the strongest individual point in the opponent&rsquo;s case. But this is an argument for structured hybrid &mdash; precisely the model I have been advocating. The fix is deliberate design, not full-time office mandates.</p>
+        <p><strong>Turn on the definitional argument:</strong> The opponent&rsquo;s core framing move is to define &ldquo;remote work&rdquo; as only fully unstructured, always-home work. This is a false dichotomy. The real-world policy question for software companies in 2025 is not &ldquo;full remote vs. full office&rdquo; &mdash; it is &ldquo;flexible/remote-first vs. mandatory full-time in-office.&rdquo; On that question, the evidence is decisively in my favor.</p>
+        <p><strong>On cybersecurity:</strong> By this logic, having a website is a net harm (it creates attack surface), as is accepting credit cards or using cloud storage. Cybersecurity is a manageable cost of doing business in the digital age. Remote work security has shifted from perimeter protection to identity, device, and session control &mdash; meaning office-based companies face most of the same threats anyway.</p>
+        <p><strong>On innovation:</strong> The literature is genuinely mixed. When the evidence is mixed, the net-benefit question turns on the other dimensions of the ledger &mdash; retention, cost, talent access &mdash; where the evidence is clearly positive. A mixed result on one dimension cannot overcome strongly positive results on three others.</p>
+      </div>
+    </details>
+
+    <details class="doc con">
+      <summary><span class="s-side">Con</span><span class="s-title">Fact-Check &amp; Rebuttal</span></summary>
+      <div class="doc-body">
+        <h4>Part A: Fact-Check of Opponent&rsquo;s Claims</h4>
+        <p><strong>Claim 1 &mdash; Trip.com RCT: [MISREPRESENTED &mdash; subtle but consequential].</strong> The study is real, rigorous, and peer-reviewed in Nature. But my opponent has quietly smuggled a crucial substitution: the study used a two-day-at-home work week &mdash; specifically three days in office, two at home &mdash; because it is the primary structure for the 70% of global employees working on a hybrid schedule. This is hybrid, not remote work. The resolution before us is about remote work. Bloom himself says that &ldquo;critics often confuse hybrid for fully remote,&rdquo; and suggests that &ldquo;problems with fully remote work arise when it&rsquo;s not managed well.&rdquo; The PRO side&rsquo;s flagship study does not vindicate &ldquo;remote work&rdquo; &mdash; it vindicates structured hybrid work.</p>
+        <p><strong>Claim 2 &mdash; 25% lower attrition: [ACCURATE, but with a critical qualifier omitted].</strong> The statistic is traceable. However, my opponent dropped the most important word: &ldquo;genuine.&rdquo; Remote workers required to be on camera during fixed hours, subjected to activity monitoring software, or pressured to match on-site colleagues&rsquo; hours do not show the same retention benefit &mdash; in some cases they leave at higher rates than fully in-office workers. The 25% benefit is conditional on autonomy, not merely on location.</p>
+        <p><strong>Claim 3 &mdash; Unispace &ldquo;2025&rdquo; survey: [MISREPRESENTED &mdash; wrong year cited].</strong> The underlying statistic is real: almost half (42%) of firms who mandated returns experienced higher than normal employee attrition. However, this finding comes from Unispace&rsquo;s &ldquo;Returning for Good&rdquo; report published in May 2023 &mdash; not 2025. A two-year dating error on a key citation. Additionally, Unispace is a company whose core business is designing offices and attracting workers back to them &mdash; a significant potential conflict of interest the PRO side did not disclose.</p>
+        <p><strong>Claim 4 &mdash; LinkedIn &ldquo;4&times; applicants&rdquo;: [MISREPRESENTED &mdash; number inflated].</strong> I could not verify the precise &ldquo;four times&rdquo; figure from a LinkedIn Talent Solutions primary report. What LinkedIn&rsquo;s own data actually shows: remote job posts accounted for only 19.4% of all paid job posts, while attracting 50.1% of all applications &mdash; roughly 2.5&times; the proportional share, not four times. Furthermore, after peaking in March 2022 at over 20% of all listings, remote job postings fell abruptly to barely 14% by November 2022.</p>
+        <p><strong>Claim 5 &mdash; 97 of Fortune 100 support remote/hybrid: [ACCURATE, but CHERRY-PICKED and reversed].</strong> The statistic is close to verifiable. But notice what it proves: the dominant model is hybrid, not full remote &mdash; 71% of Fortune 100 firms maintain flexible options, with the most common setup being a three-day hybrid model adopted by 35%. And devastatingly for PRO: compared to two years ago, when 78% of Fortune 100 desk workers were hybrid and just 5% were in-office five days a week, those employees now face policies that are 41% hybrid and 54% fully in-office. The market is speaking &mdash; and speaking against full remote.</p>
+        <p><strong>Claim 6 &mdash; Sun Microsystems $68M / US Patent Office $65.6M: [UNSUPPORTED as primary sources &mdash; anachronistic].</strong> The Sun Microsystems figure circulates widely in aggregator posts without a verifiable primary document. More critically, despite an increase of remote working in the past two years, 75% of surveyed global business leaders said they have actually increased their real estate portfolio. If companies are expanding real estate while also paying remote work infrastructure costs, the claimed hard-dollar savings largely evaporate.</p>
+        <h4>Part B: Rebuttal</h4>
+        <p><strong>Genuine Concession:</strong> Hybrid work &mdash; three days in office &mdash; shows strong retention gains and neutral productivity impacts in the best-controlled study we have. The Trip.com RCT is excellent science. I do not challenge it. But it is evidence for my position, not my opponent&rsquo;s.</p>
+        <p><strong>The Central Pivot:</strong> The opponent&rsquo;s entire argument rests on evidence about hybrid work while defending the proposition about remote work. Stanford economist Nicholas Bloom&rsquo;s ongoing research, covering over 30,000 employees across multiple studies between 2021 and 2025, found that fully remote work is associated with 10&ndash;20% lower productivity for collaborative knowledge work. That is Bloom &mdash; the PRO side&rsquo;s own hero &mdash; saying fully remote is worse.</p>
+        <p><strong>On Attrition&rsquo;s Hidden Assumption:</strong> Fully remote employees report significantly higher levels of loneliness (25%) than those who work exclusively on-site (16%). Retaining lonely, disconnected engineers is not the same as building a high-performance engineering organization. Retention metrics measure quantity of tenure, not quality of contribution.</p>
+        <p><strong>The Market Signal Is Running Backwards:</strong> As of July 2025, 54% of Fortune 100 desk workers are now fully in-office, up from just 5% in 2023. If the market signal was &ldquo;remote is optimal&rdquo; in 2022, what does the same logic say about the 2025 mass return to office? My opponent cannot invoke market rationality selectively.</p>
+        <p>The opponent has presented a well-packaged case for hybrid work. I do not dispute that hybrid work can benefit software companies. But that is not the resolution. On fully remote or remote-primary arrangements, the evidence is consistently negative on innovation, mentorship, security, and increasingly negative on revealed industry preferences. The CON position stands.</p>
+      </div>
+    </details>
+
+    <details class="doc pro">
+      <summary><span class="s-side">Pro</span><span class="s-title">Cross-Examination &mdash; Rounds 1 &amp; 2</span></summary>
+      <div class="doc-body">
+        <h4>Round 1 &mdash; Responding to Con&rsquo;s Strongest Point</h4>
+        <p>The opponent&rsquo;s most powerful claim is their definitional turn: that &ldquo;remote work&rdquo; in 2025 means remote-first, flexible policy &mdash; not strictly &ldquo;all employees home all the time&rdquo; &mdash; and that the real-world binary is flexibility vs. mandatory full-time office, not full-remote vs. hybrid. They argue my framing is &ldquo;rhetorically clever but empirically beside the point.&rdquo; This deserves a genuine response.</p>
+        <p>I concede the narrow point: full five-day office mandates are not vindicated by the evidence either. There is no solid proof that five-day office policies improve business performance, but there is strong evidence that they hurt employee satisfaction. I am not arguing for rigid mandates.</p>
+        <p>But here is precisely why the definitional reframe fails. The opponent has now argued themselves into defending structured hybrid &mdash; not remote work. The data does not support fully remote as the optimal default. A critical detail from Scoop Technologies&rsquo; Flex Index tracking 4,500+ companies is that structured hybrid &mdash; specific days designated for office and remote &mdash; outperforms unstructured hybrid on both collaboration and productivity metrics. &ldquo;Remote work&rdquo; and &ldquo;structured hybrid&rdquo; are not synonyms.</p>
+        <p>Furthermore, the market is explicitly moving against the remote-first model. For the first time since the onset of COVID, more than half of Fortune 100 desk workers have workplaces with fully in-office policies. Google and Amazon are among other corporate giants pushing employees back to the office. And in 2025, approximately 47% of tech-sector employees worked fully remotely, 45% operated under hybrid arrangements, and only 9% were fully on-site &mdash; meaning even in the most remote-friendly sector, the dominant and growing model is hybrid with in-person structure, not remote-first.</p>
+        <h4>Round 1 &mdash; Questions for Pro</h4>
+        <p><em>Question 1 to Con &mdash; The Innovation Asymmetry Problem:</em> Given that the research consistently shows remote underperforms specifically on collaborative, creative, and complex cognitive tasks &mdash; the very tasks that generate a software company&rsquo;s competitive advantage &mdash; how can you maintain that the innovation dimension is merely &ldquo;one mixed variable&rdquo; to be averaged against retention and cost savings? Isn&rsquo;t a deficit in the highest-value activities a structural, not marginal, problem?</p>
+        <p><em>Question 2 to Con &mdash; The Gallup Well-Being Paradox:</em> Gallup&rsquo;s latest State of the Global Workplace report found that fully remote workers report the highest engagement (31%) compared to hybrid (23%) and on-site workers (19%). But they also report lower well-being and higher instances of stress, anger, and loneliness. If fully remote workers stay at their jobs longer but report systematically worse well-being outcomes than hybrid workers, does that constitute genuine organizational benefit &mdash; or is it closer to a form of captive retention?</p>
+        <h4>Round 2 &mdash; Answering Con&rsquo;s Two Questions</h4>
+        <p><strong>Answer to Q1 (Innovation Asymmetry):</strong> Three distinct arguments. First, the empirical premise is more contested than Con claims. GitHub&rsquo;s 2023 developer survey found 87% of developers prefer remote/hybrid, and code output metrics &mdash; commits, pull requests, review turnaround &mdash; show no decline in remote settings. This is software-specific evidence measuring the exact collaborative artifacts of software engineering. Second, Con conflates &ldquo;collaboration&rdquo; with &ldquo;co-location.&rdquo; Modern software engineering collaboration is structured, asynchronous, and tool-mediated by design. The nature of software collaboration has fundamentally changed; arguing that it requires physical proximity applies the logic of 2005 to the tooling of 2025. Some engineering leaders treat collaboration as a &ldquo;more is better&rdquo; metric, but research into developer experience suggests the highest form of collaboration isn&rsquo;t more communication; it&rsquo;s better context &mdash; and remote tooling delivers context without interruption overhead. Third, even granting a partial innovation cost, the net ledger still does not flip. Bloom states explicitly: &ldquo;Even if productivity drops slightly in a fully remote model, the reduced costs &mdash; office expenses, labor costs &mdash; can lead to significantly higher profitability,&rdquo; noting that &ldquo;companies can save 40% or more in expenses, making fully remote operations extremely appealing.&rdquo;</p>
+        <p><strong>Answer to Q2 (Gallup Well-Being Paradox):</strong> I concede the empirical premise in full. Gallup&rsquo;s 2025 research confirms fully remote workers are the most likely to be engaged (31%) but less likely to be thriving overall (36% vs. 42% for hybrid), with higher rates of loneliness, sadness, and anger. Gallup itself names this &ldquo;the remote work paradox.&rdquo; However, the &ldquo;captive retention&rdquo; conclusion does not follow for three reasons. Reason 1: Engagement &mdash; not just tenure &mdash; is the operative organizational metric. Fully remote workers are the most likely to be engaged at 31% &mdash; measuring discretionary effort and organizational commitment, precisely the qualities that drive software output. Reason 2: The comparison class matters. Most U.S. and Canadian employees say they are not engaged at work regardless of location; loneliness and stress are modern workplace problems, not uniquely remote ones. Reason 3: The wellbeing gap points toward hybrid design &mdash; Gallup&rsquo;s own prescription is to invest in intentional connection rituals and social design within remote environments, not to mandate office return. Workers who make informed trade-offs between flexibility and social contact are rational economic agents, not captives. Data continues to show flexible working is a major factor in why employees stay, with some prepared to take a pay cut for more flexible options.</p>
+      </div>
+    </details>
+
+    <details class="doc con">
+      <summary><span class="s-side">Con</span><span class="s-title">Cross-Examination &mdash; Rounds 1 &amp; 2
